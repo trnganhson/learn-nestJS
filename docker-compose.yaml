@@ -1,0 +1,24 @@
+#we create a Docker image from source code
+#version: '3.8'docker now automatically detects the version based on the syntax in file
+services: 
+    dev-database: 
+        image: postgres:15.0
+        container_name: dev-database
+        ports: 
+            - 5434:5432 #{port in host(myPC) :  {port in Container}
+        #enviroment variable, like: db's username, password...,
+        environment:
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: Abc1233456789
+            POSTGRES_DB: testdb
+        networks:
+            - nestjs-network
+networks:
+    nestjs-network:
+#Create container, network,...from "docker composer" file:
+#-d: deamon/background mode
+#docker compose up -d
+#if you want down all containner had run
+#docker compose down
+#if you want to start only specified services/container:
+#docker compose up -d dev-database -d
