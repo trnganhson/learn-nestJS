@@ -1,5 +1,6 @@
-import { Controller, Post } from "@nestjs/common";
+import { Controller, Post, Req, Body } from "@nestjs/common";
 import { AuthService } from "./auth.service";
+import { AuthDTO } from "./dto";//import a "folder"
 
 @Controller('auth')
 export class AuthController {
@@ -10,14 +11,17 @@ export class AuthController {
     //some requests from client
     //POST:.../auth/register
     @Post("register")// register a new user
-    register(){
+    register(@Body() authDTO: AuthDTO){
+        //body type must be a "Data Transfer object" - DTO
         //now controller calls "service"
-        return this.authService.register()
+        //we need to validate email and password HERE!
+        //not validate using class-validator AND class-transformer
+        return this.authService.register(authDTO) 
     }
     //POST: .../auth/login
     @Post("login")
-    login(){
-        return this.authService.login()
+    login(@Body() authDTO: AuthDTO){
+        return this.authService.login(authDTO)
     }
 }
 //export = "make public"
